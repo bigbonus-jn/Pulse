@@ -238,6 +238,8 @@ public partial class MainWindow : Window
         NetSection.Visibility   = vis.GetValueOrDefault("NET", true)    ? Visibility.Visible : Visibility.Collapsed;
         PingSection.Visibility  = vis.GetValueOrDefault("DELAY", true)  ? Visibility.Visible : Visibility.Collapsed;
         WifiSection.Visibility  = vis.GetValueOrDefault("WIFI", true)   ? Visibility.Visible : Visibility.Collapsed;
+        // Force an immediate Wi-Fi read when the row becomes visible again
+        if (vis.GetValueOrDefault("WIFI", true)) _wifiTickCounter = 999;
         ProcSection.Visibility  = vis.GetValueOrDefault("PROC", true)   ? Visibility.Visible : Visibility.Collapsed;
         TempSection.Visibility  = vis.GetValueOrDefault("TEMP", true)   ? Visibility.Visible : Visibility.Collapsed;
         BatSection.Visibility   = (_hasBattery && vis.GetValueOrDefault("BAT", true)) ? Visibility.Visible : Visibility.Collapsed;
@@ -870,12 +872,22 @@ public partial class MainWindow : Window
             ProcFill.Width = Math.Min(1, procCount / 300.0) * ProcBarContainer.ActualWidth;
 
             // ── WIFI (WMI/netsh — both blocking) ──
-            _wifiTickCounter++;
-            int wifiInterval = _wifiWmiAvailable ? 5 : 30;
-            if (_wifiTickCounter >= wifiInterval)
+            // Only read when the RSSI row is actually visible.
+            // netsh fallback wakes the Windows location service (tray icon flicker),
+            // so throttle it hard: 120s instead of 30s. Signal strength changes slowly.
+            if (_config.Data.MonitorVisibility.GetValueOrDefault("WIFI", true))
+            {
+                _wifiTickCounter++;
+                int wifiInterval = _wifiWmiAvailable ? 5 : 120;
+                if (_wifiTickCounter >= wifiInterval)
+                {
+                    _wifiTickCounter = 0;
+                    await UpdateWifiSignalAsync();
+                }
+            }
+            else
             {
                 _wifiTickCounter = 0;
-                await UpdateWifiSignalAsync();
             }
 
             // ── BAT (battery — cheap WinForms API, no blocking) ──
