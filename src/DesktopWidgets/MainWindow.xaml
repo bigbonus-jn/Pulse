@@ -624,24 +624,24 @@
                                  <ColumnDefinition Width="6"/>
                                  <ColumnDefinition Width="*"/>
                              </Grid.ColumnDefinitions>
-                             <StackPanel Grid.Column="0">
-                                 <TextBlock x:Name="TempCpuTag" Text="CPU" FontFamily="Consolas"
-                                            FontSize="9" Foreground="#B300FFF9" Margin="0,0,0,2"/>
-                                 <Grid x:Name="TempCpuBarContainer" Height="6">
-                                     <Border Background="{StaticResource BarTrack}"/>
-                                     <Rectangle x:Name="TempCpuFill" HorizontalAlignment="Left" Width="0"
-                                                Fill="{StaticResource CyanBar}" Opacity="0.8"/>
-                                 </Grid>
-                             </StackPanel>
-                             <StackPanel Grid.Column="2">
-                                 <TextBlock x:Name="TempGpuTag" Text="GPU" FontFamily="Consolas"
-                                            FontSize="9" Foreground="#B3FFD700" Margin="0,0,0,2"/>
-                                 <Grid x:Name="TempGpuBarContainer" Height="6">
-                                     <Border Background="{StaticResource BarTrack}"/>
-                                     <Rectangle x:Name="TempGpuFill" HorizontalAlignment="Left" Width="0"
-                                                Fill="{StaticResource YellowBar}" Opacity="0.8"/>
-                                 </Grid>
-                             </StackPanel>
+                              <StackPanel Grid.Column="0">
+                                  <TextBlock x:Name="TempCpuTag" Text="CPU" FontFamily="Consolas"
+                                             FontSize="9" Foreground="#B300FFF9" Margin="0,0,0,2"/>
+                                  <Grid x:Name="TempCpuBarContainer" Height="6">
+                                      <Border Background="{StaticResource BarTrack}"/>
+                                      <Rectangle x:Name="TempCpuFill" HorizontalAlignment="Left" Width="0"
+                                                 Fill="{StaticResource CyanBar}" Opacity="0.8"/>
+                                  </Grid>
+                              </StackPanel>
+                              <StackPanel Grid.Column="2">
+                                  <TextBlock x:Name="TempGpuTag" Text="GPU" FontFamily="Consolas"
+                                             FontSize="9" Foreground="#B3FFD700" Margin="0,0,0,2"/>
+                                  <Grid x:Name="TempGpuBarContainer" Height="6">
+                                      <Border Background="{StaticResource BarTrack}"/>
+                                      <Rectangle x:Name="TempGpuFill" HorizontalAlignment="Left" Width="0"
+                                                 Fill="{StaticResource YellowBar}" Opacity="0.8"/>
+                                  </Grid>
+                              </StackPanel>
                          </Grid>
                      </Grid>
                  </StackPanel>

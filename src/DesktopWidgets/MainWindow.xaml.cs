@@ -1204,9 +1204,45 @@ public partial class MainWindow : Window
             var status = System.Windows.Forms.SystemInformation.PowerStatus;
             double percent = Math.Round(status.BatteryLifePercent * 100, 0);
             bool charging = (status.BatteryChargeStatus & System.Windows.Forms.BatteryChargeStatus.Charging) != 0;
+            bool onAc = status.PowerLineStatus == System.Windows.Forms.PowerLineStatus.Online;
 
-            // Value text: "86%" or "86% ⚡"
-            BatValue.Text = charging ? $"{percent:F0}% ⚡" : $"{percent:F0}%";
+            if (onAc)
+            {
+                // ⚡ External power connected: this slot reports power-supply state,
+                // not just the battery percentage — more useful while plugged in.
+                BatLabel.Text = "AC";
+                BatLabel.Foreground = FindResource("GreenBar") as System.Windows.Media.Brush;
+
+                if (percent >= 95 && !charging)
+                {
+                    // Plugged in, battery essentially full
+                    BatValue.Text = "外接电源";
+                    BatValue.Foreground = FindResource("GreenBar") as System.Windows.Media.Brush;
+                    if (BatBarContainer.ActualWidth > 0)
+                        BatFill.Width = BatBarContainer.ActualWidth;
+                    BatFill.Fill = FindResource("GreenBar") as System.Windows.Media.Brush;
+                    BatSection.ToolTip = "已连接外接电源 · 电池已充满";
+                }
+                else
+                {
+                    // Plugged in and charging
+                    BatValue.Text = $"充电 {percent:F0}%";
+                    BatValue.Foreground = percent < 50 ? YellowText : FindResource("GreenBar") as System.Windows.Media.Brush;
+                    if (BatBarContainer.ActualWidth > 0)
+                        BatFill.Width = (percent / 100.0) * BatBarContainer.ActualWidth;
+                    BatFill.Fill = percent < 50
+                        ? FindResource("YellowBar") as System.Windows.Media.Brush
+                        : FindResource("GreenBar") as System.Windows.Media.Brush;
+                    BatSection.ToolTip = $"外接电源供电中 · 电池充电 {percent:F0}%";
+                }
+                return;
+            }
+
+            // On battery: classic battery gauge with level colors
+            BatLabel.Text = "BAT";
+            BatLabel.Foreground = FindResource("GreenBar") as System.Windows.Media.Brush;
+            BatValue.Text = $"{percent:F0}%";
+            BatSection.ToolTip = $"电池供电中 · 剩余 {percent:F0}%";
 
             // Bar fill
             if (BatBarContainer.ActualWidth > 0)
