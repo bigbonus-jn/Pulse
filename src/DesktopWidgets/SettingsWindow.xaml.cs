@@ -39,7 +39,7 @@ public partial class SettingsWindow : Window
         ("GPU", "GPU", false),
         ("NET", "NET", false),
         ("DELAY", "DELAY", false),
-        ("RSSI", "RSSI", false),
+        ("WIFI", "RSSI", false),
         ("BAT", "BAT", false),
         ("IPADDR", "IP ADDR", false),
         ("IPDNS", "IP DNS", false),
@@ -145,7 +145,7 @@ public partial class SettingsWindow : Window
         {
             { ("CPU", "CPU", true),   ("RAM", "RAM", false) },    // 核心硬件
             { ("GPU", "GPU", false),  ("NET", "NET", false) },    // 吞吐型
-            { ("RSSI", "RSSI", false),("BAT", "BAT", false) },    // 状态型
+            { ("WIFI", "RSSI", false),("BAT", "BAT", false) },    // 状态型
             { ("IPADDR", "IP ADDR", false), ("IPDNS", "IP DNS", false) }, // 地址型
             { ("PROC", "PROC", false),("TEMP", "TEMP", false) },  // 系统型
         };

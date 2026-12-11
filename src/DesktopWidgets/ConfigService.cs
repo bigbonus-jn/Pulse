@@ -53,6 +53,11 @@ public class ConfigService
         {
             Data = new WidgetConfig();
         }
+
+        // Legacy key migration: older builds stored the RSSI toggle under "RSSI";
+        // the canonical key is "WIFI". Carry the user's choice over and drop the legacy key.
+        if (Data.MonitorVisibility != null && Data.MonitorVisibility.Remove("RSSI", out var legacyRssi))
+            Data.MonitorVisibility["WIFI"] = legacyRssi;
     }
 
     private bool _saveScheduled;
