@@ -1216,7 +1216,7 @@ public partial class MainWindow : Window
                 if (percent >= 95 && !charging)
                 {
                     // Plugged in, battery essentially full
-                    BatValue.Text = "外接电源";
+                    BatValue.Text = $"{percent:F0}% ⚡";
                     BatValue.Foreground = FindResource("GreenBar") as System.Windows.Media.Brush;
                     if (BatBarContainer.ActualWidth > 0)
                         BatFill.Width = BatBarContainer.ActualWidth;
@@ -1226,7 +1226,7 @@ public partial class MainWindow : Window
                 else
                 {
                     // Plugged in and charging
-                    BatValue.Text = $"充电 {percent:F0}%";
+                    BatValue.Text = $"{percent:F0}% ⚡";
                     BatValue.Foreground = percent < 50 ? YellowText : FindResource("GreenBar") as System.Windows.Media.Brush;
                     if (BatBarContainer.ActualWidth > 0)
                         BatFill.Width = (percent / 100.0) * BatBarContainer.ActualWidth;
